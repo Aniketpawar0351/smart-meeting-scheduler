@@ -1,0 +1,64 @@
+{
+  "info": {
+    "name": "Smart Meeting Scheduler",
+    "_postman_id": "d3b45f22-aaaa-4444-bbbb-cccc12345678",
+    "description": "Postman collection for Smart Meeting Scheduler APIs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get User Calendar",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/v1/user/1/calendar?start=2025-08-23T00:00:00Z&end=2025-08-29T23:59:59Z",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "v1", "user", "1", "calendar"],
+          "query": [
+            {
+              "key": "start",
+              "value": "2025-08-23T00:00:00Z"
+            },
+            {
+              "key": "end",
+              "value": "2025-08-29T23:59:59Z"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Schedule Meeting",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"participantIds\": [1,2],\n  \"durationMinutes\": 60,\n  \"timeRange\": {\n    \"start\": \"2025-08-23T08:00:00Z\",\n    \"end\": \"2025-08-23T23:00:00Z\"\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/v1/schedule",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "v1", "schedule"]
+        }
+      },
+      "response": []
+    }
+  ]
+}
